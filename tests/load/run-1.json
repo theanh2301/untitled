@@ -1,0 +1,18 @@
+{
+  "virtual_users": 1000,
+  "requests_per_user": 1,
+  "peak_client_in_flight": 1000,
+  "statuses": {
+    "200": 1000
+  },
+  "elapsed_seconds": 0.661,
+  "successful_rps": 1512.5,
+  "success_rate": 100.0,
+  "latency_ms_success": {
+    "mean": 525.55,
+    "p50": 521.66,
+    "p95": 573.65,
+    "p99": 598.97,
+    "max": 631.34
+  }
+}

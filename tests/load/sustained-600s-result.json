@@ -1,0 +1,16 @@
+{
+  "users": 1000,
+  "scheduled_seconds": 600,
+  "elapsed_seconds": 600.36,
+  "requests": 1021870,
+  "statuses": {
+    "200": 1021870
+  },
+  "success_rate": 100.0,
+  "successful_rps": 1702.08,
+  "latency_ms_success": {
+    "p50": 576.42,
+    "p95": 670.65,
+    "p99": 713.86
+  }
+}
