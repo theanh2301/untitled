@@ -1,0 +1,11 @@
+package com.fruitstore.controller;
+import com.fruitstore.service.OrderService;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import java.util.Map;
+@RestController @RequestMapping("/api")
+public class ReviewController {
+ private final OrderService s;
+ public ReviewController(OrderService s){this.s=s;}
+ @PostMapping("/orders/{id}/reviews") public Object review(@PathVariable String id,@RequestBody Map<String,Object>b){return s.review(id,((Number)b.get("score")).intValue(),(String)b.get("text"));}
+}
