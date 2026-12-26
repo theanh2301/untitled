@@ -1,4 +1,4 @@
-package com.fruitstore.demo;
+package com.fruitstore.entity;
 import jakarta.persistence.*;
 import java.util.*;
 @Entity @Table(name="shopping_state")

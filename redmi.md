@@ -56,8 +56,37 @@ Các script nằm trong `tests/load`. Phép thử cục bộ 1.000 người dùn
 
 ## Cấu trúc
 
-- `src/main/java/com/fruitstore` chứa mã Java.
+- `src/main/java/com/fruitstore/controller` chứa các HTTP controller.
+- `src/main/java/com/fruitstore/service` chứa logic nghiệp vụ.
+- `src/main/java/com/fruitstore/repository` chứa Spring Data JPA repository.
+- `src/main/java/com/fruitstore/entity` chứa các entity JPA.
 - `src/main/resources` chứa cấu hình ứng dụng.
 - `tests/api` chứa test HTTP theo chức năng.
 - `tests/load` chứa test tải và báo cáo.
 - `BACKEND_FUNCTIONS.md` mô tả hợp đồng API đề xuất.
+
+## Dữ liệu mẫu và ảnh
+
+Profile mặc định và demo nạp dữ liệu mẫu có thể chạy lại. Profile `production` không tự nạp mẫu. Ảnh thật CC0 nằm trong `src/main/resources/static/images/fruits`; nguồn xem [PHOTO_CREDITS.md](PHOTO_CREDITS.md). API trả đường dẫn ảnh tương đối, FE ghép với base URL của backend.
+
+### Số dòng trên H2 mới
+
+Dữ liệu mẫu được nạp lặp lại theo mã cố định. Số dòng trên cơ sở dữ liệu đã có có thể cao hơn.
+
+| Bảng | Số dòng |
+|---|---:|
+| categories | 53 |
+| products | 65 |
+| users | 77 |
+| roles | 50 |
+| orders | 124 |
+| order_items | 248 |
+| inventory_logs | 65 |
+| review_entries | 100 |
+| shopping_state | 72 |
+| cart_lines | 132 |
+| cart_selection | 60 |
+| favorite_products | 72 |
+| followed_shops | 72 |
+
+Trong `roles`, 47 dòng `DEMO_ROLE_*` chỉ phục vụ dữ liệu mẫu. Ứng dụng hiện dùng ba vai trò BUYER, SELLER và ADMIN. Ảnh trái cây là ảnh minh họa loại quả, có thể không đúng giống hoặc quy cách cụ thể.

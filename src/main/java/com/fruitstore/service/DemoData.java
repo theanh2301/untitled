@@ -1,4 +1,4 @@
-package com.fruitstore.demo;
+package com.fruitstore.service;
 import com.fruitstore.entity.*;
 import jakarta.persistence.*;
 import org.springframework.stereotype.Component;

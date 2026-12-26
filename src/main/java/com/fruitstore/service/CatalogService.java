@@ -1,4 +1,4 @@
-package com.fruitstore.catalog;
+package com.fruitstore.service;
 import com.fruitstore.entity.*;
 import jakarta.persistence.EntityManager;
 import org.springframework.stereotype.Service;
@@ -31,7 +31,10 @@ public class CatalogService {
  }
  public Map<String,Object> detail(int id){return views(List.of(find(id)),true).get(0);}
  public List<Map<String,Object>> categories(){return em.createQuery("select c from Category c order by c.id",Category.class)
-  .getResultList().stream().map(c->Map.<String,Object>of("id",c.id,"name",c.name,"slug",c.slug)).toList();}
+  .getResultList().stream().map(c->{
+   Map<String,Object> m=new LinkedHashMap<>();m.put("id",c.id);m.put("name",c.name);
+   m.put("slug",c.slug);m.put("imageUrl",c.imageUrl);return m;
+  }).toList();}
  public Map<String,Object> products(String search,String category,int page,int limit,Integer shop,String sort){
   if(page<1||limit<1||limit>100||(long)(page-1)*limit>Integer.MAX_VALUE)throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
   String where=" from Product p where p.status=:status";
@@ -65,7 +68,7 @@ public class CatalogService {
   boolean following=false;
   if(environment.acceptsProfiles(org.springframework.core.env.Profiles.of("demo"))){
    var buyers=em.createQuery("select u.id from User u where u.role.name='BUYER' order by u.id",Integer.class).setMaxResults(1).getResultList();
-   if(!buyers.isEmpty()){var state=em.find(com.fruitstore.demo.ShoppingState.class,buyers.get(0));following=state!=null&&state.following.contains(id);}
+   if(!buyers.isEmpty()){var state=em.find(com.fruitstore.entity.ShoppingState.class,buyers.get(0));following=state!=null&&state.following.contains(id);}
   }
   m.put("following",following);return m;
  }

@@ -18,6 +18,6 @@ public class Order {
  @Column(columnDefinition="TEXT") public String note;
  @Column(name="created_at") public LocalDateTime createdAt;
  @Column(name="updated_at") public LocalDateTime updatedAt;
- @PrePersist public void initializeDates(){createdAt=LocalDateTime.now();updatedAt=createdAt;}
+ @PrePersist public void initializeDates(){if(createdAt==null)createdAt=LocalDateTime.now();updatedAt=createdAt;}
  @PreUpdate public void updateDate(){updatedAt=LocalDateTime.now();}
 }

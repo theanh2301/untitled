@@ -1,6 +1,6 @@
 # Freshly API
 
-Các controller và service nằm trong `src/main/java/com/fruitstore/catalog` và `src/main/java/com/fruitstore/demo`. Mỗi nhóm kiểm thử có file riêng trong `tests/api`.
+Các controller và service nằm trong `src/main/java/com/fruitstore/controller`, `service`, `repository` và `entity`. Mỗi nhóm kiểm thử có file riêng trong `tests/api`.
 
 ## Chạy thử
 

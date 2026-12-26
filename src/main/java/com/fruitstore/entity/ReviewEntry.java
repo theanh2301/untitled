@@ -1,4 +1,4 @@
-package com.fruitstore.demo;
+package com.fruitstore.entity;
 import jakarta.persistence.*;
 import java.time.Instant;
 @Entity @Table(name="review_entries",uniqueConstraints=@UniqueConstraint(columnNames={"orderId","productId"}))

@@ -1,4 +1,5 @@
-package com.fruitstore.catalog;
+package com.fruitstore.controller;
+import com.fruitstore.service.CatalogService;
 
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;

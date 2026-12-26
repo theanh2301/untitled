@@ -1,4 +1,5 @@
-package com.fruitstore.catalog;
+package com.fruitstore.controller;
+import com.fruitstore.service.ProductReviewService;
 
 import org.springframework.web.bind.annotation.*;
 

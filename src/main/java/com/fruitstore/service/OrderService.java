@@ -1,4 +1,4 @@
-package com.fruitstore.demo;
+package com.fruitstore.service;
 import com.fruitstore.entity.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
